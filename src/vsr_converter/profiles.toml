@@ -1,0 +1,50 @@
+# ABOUTME: Built-in quality profiles. A key that a profile does not set has the default from settings.py.
+# ABOUTME: Change or add profiles in ~/.config/vsr-converter/profiles.toml, which has the same format.
+#
+# quality  VSR level: low, medium, high, ultra, highbitrate-*, denoise-*, deblur-*; none for no VSR
+# scale    2, 3 or 4 to enlarge; 1 for denoise-*, deblur-* and none
+# codec    "hevc", "h264" or "av1"
+# encoder  "auto" uses the CPU only if the GPU cannot do the job; "gpu" or "cpu"
+# chroma   "420"; "422" or "444" store more colour detail, but many players do not support them
+# cq       encoder quality, 1 (best, large file) to 51
+# preset   encoder effort, p1 (fast) to p7 (best compression)
+# ten_bit  process and store 8-bit video in 10 bits: smoother gradients and more exact dark areas
+# deinterlace  "double" makes one picture from each field of interlaced video, "single" one from each frame; or "off"
+# fps      "2x" to "8x", a rate such as "60" or "59.94", or "source" (needs an RTX 40 or newer)
+# fps_quality  low, medium or high (medium); high is about seven times slower than medium
+# hdr      convert SDR to HDR10 with TrueHDR. The output is always 10 bits.
+#          hdr_peak         brightness of the brightest white in nits, 400 to 2000 (1000)
+#          hdr_contrast     0 to 200 (100)
+#          hdr_saturation   0 to 200 (100)
+#          hdr_middle_gray  brightness of the midtones, 10 to 100 (50)
+
+[fast]
+quality = "medium"
+cq = 24
+preset = "p3"
+
+[balanced]
+quality = "high"
+cq = 19
+preset = "p5"
+
+[quality]
+quality = "ultra"
+cq = 16
+preset = "p7"
+ten_bit = true
+fps_quality = "high"
+
+[restore]
+quality = "denoise-high"
+scale = 1
+cq = 17
+preset = "p6"
+ten_bit = true
+
+[hdr]
+quality = "none"
+scale = 1
+cq = 17
+preset = "p6"
+hdr = true

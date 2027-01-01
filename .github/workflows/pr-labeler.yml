@@ -1,0 +1,27 @@
+# ABOUTME: Labels each pull request by the files that it changes, from .github/labeler.yml.
+# ABOUTME: It never checks out or runs the code of the pull request.
+name: 🏷️ PR labeler
+
+# With pull_request, a pull request from a fork gets a read-only token, so nothing could label it. This trigger
+# has write access. It is safe only because the job reads the label map of main and runs no code of the pull request.
+on: # zizmor: ignore[dangerous-triggers]
+  pull_request_target:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # read .github/labeler.yml
+      issues: write # create a label that does not exist yet
+      pull-requests: write # label the pull request
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          sync-labels: true

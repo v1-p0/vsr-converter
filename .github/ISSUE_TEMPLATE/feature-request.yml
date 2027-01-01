@@ -1,0 +1,17 @@
+# ABOUTME: Form for feature requests in the public repository.
+# ABOUTME: It asks for the task first, because more than one solution can be possible.
+name: Feature request
+description: The tool cannot do something that you need.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What do you want to do?
+      description: Write the task, and why the tool cannot do it now.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Your idea for a solution
+      description: For example, a new command or option.

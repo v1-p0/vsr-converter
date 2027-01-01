@@ -1,0 +1,62 @@
+# ABOUTME: Form for bug reports in the public repository.
+# ABOUTME: It asks for the versions, the graphics card and the properties of the source video.
+name: Bug report
+description: Something does not work.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Remove private file names and paths from the output.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Write the command, the result, and the result that you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of vsr-converter
+      description: The output of `vsr-converter --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Installation
+      options:
+        - uv, from the repository
+        - Wheel from a release
+        - Arch package
+        - Source code
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Linux distribution
+      placeholder: Fedora 44
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card, its memory and the driver version
+      description: The output of `nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader`.
+      placeholder: NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 590.44
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source video
+      description: The output of `ffprobe -hide_banner FILE`. It shows the codec, the size, the frame rate and the colours.
+      render: text
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The full output of the command, without private data.
+      render: text

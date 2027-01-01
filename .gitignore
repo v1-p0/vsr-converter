@@ -1,0 +1,8 @@
+# ABOUTME: Keeps the local Python environment, caches and media output out of git.
+# ABOUTME: Converted videos and benchmark output go to output/, which is never committed.
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+output/

@@ -1,0 +1,35 @@
+# ABOUTME: Runs lint, format check, type check, the tests that need no GPU, and a package build.
+# ABOUTME: No runner has an NVIDIA GPU. Run "make test" on a machine with one before a merge.
+name: 🧪 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    # NVIDIA has no nvidia-vfx package for Linux on ARM, so this job needs an AMD64 runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - run: sudo apt-get update && sudo apt-get install --yes ffmpeg
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      # The PyPI pyright package downloads its program from npm on the first run.
+      - run: uv run --locked pyright
+      - run: uv run --locked pytest -m "not gpu"
+      - run: uv build

@@ -1,0 +1,80 @@
+# ABOUTME: Python project definition for vsr-converter: dependencies and tool settings.
+# ABOUTME: nvidia-vfx comes from NVIDIA's index because PyPI only has a stub package.
+[project]
+name = "vsr-converter"
+version = "0.1.0"
+description = "Video converter with NVIDIA VSR, frame generation and TrueHDR"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["av1", "frame-generation", "hdr", "hevc", "nvidia", "rtx", "super-resolution", "video"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video :: Conversion",
+]
+dependencies = [
+    "av==19.0.2",
+    "cupy-cuda13x>=14.3.0",
+    "nvidia-vfx>=0.2.1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/v1-p0/vsr-converter"
+Issues = "https://github.com/v1-p0/vsr-converter/issues"
+Releases = "https://github.com/v1-p0/vsr-converter/releases"
+
+[project.scripts]
+vsr-converter = "vsr_converter.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+explicit = true
+
+[tool.uv.sources]
+nvidia-vfx = { index = "nvidia" }
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--import-mode=importlib"]
+filterwarnings = [
+    "error",
+    # CuPy 14.3 imports a name that NumPy 2.3 deprecated.
+    "ignore:`NBitBase` is deprecated:DeprecationWarning",
+]
+markers = ["gpu: needs an NVIDIA GPU (deselect with -m 'not gpu')"]
+
+[tool.ruff]
+# reference-docs.yml generates these pages, and ruff also reads the Python examples in Markdown.
+extend-exclude = ["docs/reference"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+reportMissingTypeStubs = false
+# CuPy, PyAV and nvidia-vfx have incomplete type information.
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportUnknownParameterType = false
+reportUnknownLambdaType = false

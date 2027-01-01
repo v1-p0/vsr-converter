@@ -1,0 +1,7 @@
+# ABOUTME: Settings of the page for new issues in the public repository.
+# ABOUTME: It leads security problems to the private report.
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/v1-p0/vsr-converter/security/advisories/new
+    about: Report it here. Only the maintainers can read the report.

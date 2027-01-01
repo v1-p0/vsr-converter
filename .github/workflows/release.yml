@@ -1,0 +1,115 @@
+# ABOUTME: Builds the wheel and the archive for the AUR package, and install-tests both. On a v* tag it
+# ABOUTME: also publishes a GitHub Release with an SBOM and checksums.
+name: 📦 Release
+
+on:
+  push:
+    tags: ["v*"]
+  # A dry run of the packaging whenever something it depends on changes.
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - CHANGELOG.md
+      - LICENSE
+      - packaging/**
+      - pyproject.toml
+      - scripts/package.sh
+      - tests/packaging/**
+      - uv.lock
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  packages:
+    # NVIDIA has no nvidia-vfx package for Linux on ARM, so this job needs an AMD64 runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          # A cache from another run must not get into a release.
+          enable-cache: false
+      - run: sudo apt-get update && sudo apt-get install --yes bats buildah
+
+      # A tag that does not match would publish, for example, 0.2.0 files as v0.3.0.
+      - name: Check the version and write the release notes
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          version="$(uv version --short --frozen)"
+          if [ -n "$TAG" ] && [ "$TAG" != "v$version" ]; then
+            echo "::error::the tag is $TAG, but pyproject.toml has version $version"
+            exit 1
+          fi
+          # The section of this version in the changelog, without its title.
+          awk -v title="## $version" '/^## / { found = ($0 == title); next } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no section for version $version"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes.md
+          if-no-files-found: error
+
+      - name: Build the packages
+        run: scripts/package.sh
+      - name: Test the packages
+        run: bats tests/packaging
+      - name: Write the SBOM
+        run: |
+          uv export --quiet --frozen --no-dev --format cyclonedx1.5 \
+            --output-file "dist/vsr-converter-$(uv version --short --frozen)-sbom.cdx.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: packages
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only this job can write, and it runs no code of the project.
+    permissions:
+      contents: write # create the release
+      id-token: write # sign the attestation
+      attestations: write # store the attestation
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: release
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+          path: notes
+      - name: Write the checksums
+        working-directory: release
+        run: sha256sum -- * > SHA256SUMS
+      # GitHub makes attestations only for a public repository.
+      - name: Attest that this workflow made the files
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: release/SHA256SUMS
+      - name: Publish the release
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --repo "$REPOSITORY" --verify-tag --notes-file ../notes/notes.md -- *

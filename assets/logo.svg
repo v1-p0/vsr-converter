@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 512 512" role="img" aria-label="vsr-converter">
+<!-- ABOUTME: Logo of vsr-converter: a screen with a film reel that changes from coarse pixels to a sharp shape. -->
+<!-- ABOUTME: The README shows it at the width and height of the svg element. -->
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="440" y2="0"><stop offset="0" stop-color="#5f9a07"/><stop offset=".5" stop-color="#8bcb18"/><stop offset="1" stop-color="#c4ef4c"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#10180f"/>
+<g fill="url(#g)">
+<rect x="155" y="139" width="34" height="34" rx="3"/>
+<rect x="155" y="179" width="34" height="34" rx="3"/>
+<rect x="155" y="219" width="34" height="34" rx="3"/>
+<rect x="155" y="259" width="34" height="34" rx="3"/>
+<rect x="155" y="299" width="34" height="34" rx="3"/>
+<rect x="155" y="339" width="34" height="34" rx="3"/>
+<rect x="115" y="139" width="34" height="34" rx="3" opacity="0.85"/>
+<rect x="115" y="219" width="34" height="34" rx="3" opacity="0.85"/>
+<rect x="115" y="259" width="34" height="34" rx="3" opacity="0.85"/>
+<rect x="115" y="339" width="34" height="34" rx="3" opacity="0.85"/>
+<rect x="75" y="179" width="34" height="34" rx="3" opacity="0.6"/>
+<rect x="75" y="299" width="34" height="34" rx="3" opacity="0.6"/>
+<path d="M195 139H408q32 0 32 32V341q0 32-32 32H195z"/>
+</g>
+<path fill="#10180f" fill-rule="evenodd" d="M225.5 256.0a92 92 0 1 0 184 0a92 92 0 1 0 -184 0zM306.5 256.0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM294.5 201.0a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM346.8 239.0a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM326.8 300.5a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM262.2 300.5a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM242.2 239.0a23 23 0 1 0 46 0a23 23 0 1 0 -46 0z"/>
+</svg>
