@@ -44,6 +44,9 @@ def interlaced_options(*encoder: str) -> tuple[str, ...]:
     return ("-vf", "interlace=scan=tff:lowpass=off", "-flags", "+ilme+ildct", *codec)
 
 
+# Encoder options for AVI files whose frames are not stored in display order. libxvid packs two frames into one packet.
+AVI_WITH_B_FRAMES = [("-c:v", "libxvid", "-bf", "1"), ("-c:v", "libx264", "-pix_fmt", "yuv420p")]
+
 COMMAND = Path(sys.executable).with_name("vsr-converter")
 
 

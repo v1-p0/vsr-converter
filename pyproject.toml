@@ -2,7 +2,7 @@
 # ABOUTME: nvidia-vfx comes from NVIDIA's index because PyPI only has a stub package.
 [project]
 name = "vsr-converter"
-version = "0.1.0"
+version = "0.1.1"
 description = "Video converter with NVIDIA VSR, frame generation and TrueHDR"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -19,6 +19,8 @@ classifiers = [
 ]
 dependencies = [
     "av==19.0.2",
+    # CuPy compiles the kernels of the tool on the computer of the user. This has the compiler and its headers.
+    "cuda-toolkit[cudart,nvrtc]==13.*",
     "cupy-cuda13x>=14.3.0",
     "nvidia-vfx>=0.2.1.0",
 ]

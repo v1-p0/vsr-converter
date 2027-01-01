@@ -27,7 +27,9 @@ The tests ran on one card only, an RTX 4060 Laptop with 8 GB of memory.
 uv tool install git+https://github.com/v1-p0/vsr-converter
 ```
 
-The download is about 550 MB. Most of it is the proprietary `nvidia-vfx` package, which comes from NVIDIA.
+With Nix or in a container, see the [guide](docs/guide.md#install-with-nix).
+
+The download is about 620 MB. Most of it is the proprietary `nvidia-vfx` package, which comes from NVIDIA.
 This repository does not contain any part of it.
 
 ## Use

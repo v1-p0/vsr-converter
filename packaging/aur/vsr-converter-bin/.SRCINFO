@@ -1,6 +1,6 @@
 pkgbase = vsr-converter-bin
 	pkgdesc = Video converter with NVIDIA VSR, frame generation and TrueHDR
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/v1-p0/vsr-converter
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = vsr-converter-bin
 	conflicts = vsr-converter
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/v1-p0/vsr-converter/releases/download/v0.1.0/vsr-converter-0.1.0-linux-x86_64.tar.gz
+	source_x86_64 = https://github.com/v1-p0/vsr-converter/releases/download/v0.1.1/vsr-converter-0.1.1-linux-x86_64.tar.gz
 	sha256sums_x86_64 = SKIP
 
 pkgname = vsr-converter-bin

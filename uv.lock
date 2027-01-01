@@ -104,6 +104,22 @@ wheels = [
 ]
 
 [[package]]
+name = "cuda-toolkit"
+version = "13.5.1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8a/12/e1c6e44d4596bd1dfe69ccc01ed56483284905eaaec15042339baf22efcb/cuda_toolkit-13.5.1-py2.py3-none-any.whl", hash = "sha256:ad19d0fd9b346634f01495cc0094881f8a8325b816e9d3d2ff13b7c2a7947d47", size = 2707, upload-time = "2026-12-07T17:22:42.793Z" },
+]
+
+[package.optional-dependencies]
+cudart = [
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+]
+nvrtc = [
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+]
+
+[[package]]
 name = "cupy-cuda13x"
 version = "14.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -206,6 +222,28 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/95/03cdf13ed5a1a3f52556c0122cea11ce7c1b399d44fbc5e9e59f063a8d03/numpy-2.6.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:3873277943dd315b05542117701a70fd890bd00276ccaf455068b34857456005", size = 17799975, upload-time = "2026-12-28T19:13:48.323Z" },
     { url = "https://files.pythonhosted.org/packages/5b/2f/f388ea750054f8a3d9a4924a79b119e31b70769a7756f1f7bfe243c81b41/numpy-2.6.0-cp315-cp315t-win_amd64.whl", hash = "sha256:ba5137ff25bdbbaabb4a2c77e8d0b0a674cdec7ed3975b91507d64faa6cfc684", size = 14470794, upload-time = "2026-12-28T19:13:50.646Z" },
     { url = "https://files.pythonhosted.org/packages/a6/33/e442561e2ddfe15ad163e6681d7152a7ba14e1eb005267dbdb71122898c9/numpy-2.6.0-cp315-cp315t-win_arm64.whl", hash = "sha256:378a56076d6e6d2ba71892e22319d00d8f8d22ec6ab029617073e68fc77c9139", size = 11314620, upload-time = "2026-12-28T19:13:52.99Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-nvrtc"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8e/1d/dcba3aded6bd4a14f9dea04e701681969a2fdfe59e8e5eeb3c5559dcc294/nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:6aa9dc4ff34175ec50027965859672e10adeab03aecf8b1cf67ca37b2764b313", size = 58985366, upload-time = "2026-12-07T17:05:20.335Z" },
+    { url = "https://files.pythonhosted.org/packages/01/5b/dec9668a39c160d6bcdfe93539b5cae04e2352c42cfadab38c28ca045f60/nvidia_cuda_nvrtc-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f1ce2f4efdd0126986a4f4ad60f105fcc2f28e472b24ba5c34ded3d1d416efdd", size = 57710499, upload-time = "2026-12-07T17:05:04.741Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/ee/fe8d7ad2c5b1622f468679ac61f2d45e046c93e9c53db5a22e8049ce1a02/nvidia_cuda_nvrtc-13.5.79-py3-none-win_amd64.whl", hash = "sha256:2c0103d6359b7e4cc772545e61cc0e0c7eb2cc5c20065bd6439293f20eea969f", size = 50215425, upload-time = "2026-12-07T17:14:04.227Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/ce/bf6974d1bcb0523fa82c9bbc52fd626b3ac8ba3be8d32366e120e515ee6c/nvidia_cuda_nvrtc-13.5.79-py3-none-win_arm64.whl", hash = "sha256:a26a83e9af8c924e815812345ef89797036f37f9831eeb2f631bc45da5489304", size = 45116821, upload-time = "2026-12-07T17:18:31.605Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-runtime"
+version = "13.5.76"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/20/fb/d468cb5e54331cf302a16acedef42a6776aa9c2c1755d7d7b1f06baaf275/nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d991289d836cc657fa16b7362da7a494a1b56d354f50d422ed42a4d29940ad19", size = 2532868, upload-time = "2026-12-07T17:03:21.984Z" },
+    { url = "https://files.pythonhosted.org/packages/88/50/3e587a53bc63b696945a9d40b61c30d4bf96d811883fd84f0b745a3981ce/nvidia_cuda_runtime-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9b23c3a1cfd00e47ab730c5f74c5ae75521feb803bf4e65b7870e8b6bbff5f13", size = 2510506, upload-time = "2026-12-07T17:03:27.451Z" },
+    { url = "https://files.pythonhosted.org/packages/37/8c/a1a67a5279c74ee8c81645b7525f20fe9a7470015d5af6c6a0146a9b6977/nvidia_cuda_runtime-13.5.76-py3-none-win_amd64.whl", hash = "sha256:424d690b162ede9cfca058fb9f48a195d34cd67a424040a75fceb467b5caf9c8", size = 2799982, upload-time = "2026-12-07T17:13:32.352Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/19/9803a26ba75d3992391bdadf70621caf0162d2f1347da73618adff4db0c4/nvidia_cuda_runtime-13.5.76-py3-none-win_arm64.whl", hash = "sha256:b6012ba478ec8dd01fdb0b5bf5259d5c05bb5be1c571fb27d090d810846e0d61", size = 2778768, upload-time = "2026-12-07T17:17:59.753Z" },
 ]
 
 [[package]]
@@ -339,10 +377,11 @@ wheels = [
 
 [[package]]
 name = "vsr-converter"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "av" },
+    { name = "cuda-toolkit", extra = ["cudart", "nvrtc"] },
     { name = "cupy-cuda13x" },
     { name = "nvidia-vfx" },
 ]
@@ -357,6 +396,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "av", specifier = "==19.0.2" },
+    { name = "cuda-toolkit", extras = ["cudart", "nvrtc"], specifier = "==13.*" },
     { name = "cupy-cuda13x", specifier = ">=14.3.0" },
     { name = "nvidia-vfx", specifier = ">=0.2.1.0", index = "https://pypi.nvidia.com/" },
 ]

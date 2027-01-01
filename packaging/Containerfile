@@ -1,0 +1,21 @@
+# ABOUTME: Container image of vsr-converter. Users build it, because the license of nvidia-vfx does not permit
+# ABOUTME: a copy in a public registry. The build downloads nvidia-vfx from NVIDIA.
+
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.14-trixie-slim@sha256:e77ac878fd4efce2e1def4c187ce5c96b81ad57ef7a744adb29e668650479e02 AS build
+ENV UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 UV_NO_CACHE=1 UV_PROJECT_ENVIRONMENT=/opt/vsr-converter
+WORKDIR /src
+COPY pyproject.toml uv.lock ./
+# The dependencies have a layer of their own, so a change of the source does not download them again.
+RUN uv sync --locked --no-dev --no-install-project
+COPY LICENSE README.md ./
+COPY src ./src
+RUN uv sync --locked --no-dev --no-editable
+
+FROM docker.io/library/python:3.14-slim-trixie@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
+COPY --from=build /opt/vsr-converter /opt/vsr-converter
+# Docker gives a container only the compute libraries of the driver if this is not set. The tool also needs
+# the ones for video. HOME has the kernel cache of CuPy, and each user can write to /tmp.
+ENV PATH=/opt/vsr-converter/bin:$PATH NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,video,utility HOME=/tmp
+USER 65532:65532
+WORKDIR /work
+ENTRYPOINT ["vsr-converter"]

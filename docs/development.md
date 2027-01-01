@@ -10,7 +10,8 @@ make test       # all tests, needs an NVIDIA GPU
 make test-cpu   # only the tests that need no GPU
 
 make package       # build the release files in dist/, needs buildah
-make package-test  # install the release files in containers, needs bats and buildah
+make package-test  # install the release files in containers and build the image, needs bats, buildah and podman
+make nix-check     # build the Nix package and run its command, needs nix
 ```
 
 The tests also need the `ffmpeg` command with libx264 and libx265.

@@ -1,0 +1,9 @@
+# ABOUTME: Sends only the files that packaging/Containerfile copies to the container build.
+# ABOUTME: The Python environment and the videos of a checkout can have many gigabytes.
+*
+!LICENSE
+!README.md
+!pyproject.toml
+!src
+!uv.lock
+**/__pycache__

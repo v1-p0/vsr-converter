@@ -27,7 +27,7 @@ from vsr_converter.hdr10 import truehdr_metadata
 from vsr_converter.memory import NORMAL_PLAN, Plan, choose_plan, find_problem, is_memory_short
 from vsr_converter.output import partial_output
 from vsr_converter.settings import NO_VSR, Settings
-from vsr_converter.source import RGB, Source, probe_source
+from vsr_converter.source import RGB, Source, display_time, probe_source
 from vsr_converter.streams import StreamCopier, main_video_stream
 from vsr_converter.surfaces import (
     frame_to_surfaces,
@@ -285,7 +285,7 @@ class _Conversion:
 
     def _next_pts(self, frame: VideoFrame) -> int:
         """Return the frame time. Some old formats have none, so continue at the frame rate."""
-        pts = frame.pts
+        pts = display_time(frame, self._reader)
         if pts is None:
             step = round(1 / ((self._video.guessed_rate or 25) * self._video.time_base))
             pts = 0 if self._last_pts is None else self._last_pts + max(step, 1)

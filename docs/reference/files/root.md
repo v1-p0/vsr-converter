@@ -7,7 +7,9 @@
 
 | File | Description |
 | --- | --- |
+| [`.dockerignore`](https://github.com/v1-p0/vsr-converter/blob/main/.dockerignore) | Sends only the files that packaging/Containerfile copies to the container build. The Python environment and the videos of a checkout can have many gigabytes. |
 | [`.gitignore`](https://github.com/v1-p0/vsr-converter/blob/main/.gitignore) | Keeps the local Python environment, caches and media output out of git. Converted videos and benchmark output go to output/, which is never committed. |
 | [`.prettierignore`](https://github.com/v1-p0/vsr-converter/blob/main/.prettierignore) | Files that prettier must not format. Patterns use .gitignore syntax. A pattern with a slash is anchored to the repository root. |
 | [`Makefile`](https://github.com/v1-p0/vsr-converter/blob/main/Makefile) | Shortcuts to run the checks and tests locally. Pipelines do not use this file. "make test" needs an NVIDIA GPU. "make test-cpu" runs the tests that do not need one. |
+| [`flake.nix`](https://github.com/v1-p0/vsr-converter/blob/main/flake.nix) | Nix flake for vsr-converter: the package and its overlay, with a check that runs the command. The dependencies are the wheels that uv.lock pins. Do not push the package to a public cache. |
 | [`pyproject.toml`](https://github.com/v1-p0/vsr-converter/blob/main/pyproject.toml) | Python project definition for vsr-converter: dependencies and tool settings. nvidia-vfx comes from NVIDIA's index because PyPI only has a stub package. |

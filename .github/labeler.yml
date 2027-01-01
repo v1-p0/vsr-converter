@@ -14,6 +14,9 @@ github_actions:
 packaging:
   - changed-files:
       - any-glob-to-any-file:
+          - ".dockerignore"
+          - "flake.lock"
+          - "flake.nix"
           - "packaging/**"
           - "scripts/package.sh"
           - "tests/packaging/**"

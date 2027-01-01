@@ -3,8 +3,20 @@
 
 # Files in packaging
 
+## `packaging`
+
+| File | Description |
+| --- | --- |
+| [`Containerfile`](https://github.com/v1-p0/vsr-converter/blob/main/packaging/Containerfile) | Container image of vsr-converter. Users build it, because the license of nvidia-vfx does not permit a copy in a public registry. The build downloads nvidia-vfx from NVIDIA. |
+
 ## `packaging/aur/vsr-converter-bin`
 
 | File | Description |
 | --- | --- |
 | [`PKGBUILD`](https://github.com/v1-p0/vsr-converter/blob/main/packaging/aur/vsr-converter-bin/PKGBUILD) | AUR recipe of vsr-converter-bin: installs the wheel of a GitHub release in its own Python environment. The release workflow replaces SKIP with the checksum of the release. |
+
+## `packaging/nix`
+
+| File | Description |
+| --- | --- |
+| [`package.nix`](https://github.com/v1-p0/vsr-converter/blob/main/packaging/nix/package.nix) | Nix package of vsr-converter: a virtual environment with the wheels that uv.lock pins. Each machine downloads nvidia-vfx from NVIDIA, because its license does not permit a copy in a public cache. |

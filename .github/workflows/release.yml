@@ -1,5 +1,5 @@
-# ABOUTME: Builds the wheel and the archive for the AUR package, and install-tests both. On a v* tag it
-# ABOUTME: also publishes a GitHub Release with an SBOM and checksums.
+# ABOUTME: Builds the wheel and the archive for the AUR package, and install-tests both. Also builds the Nix package
+# ABOUTME: and the container image. On a v* tag it publishes a GitHub Release with an SBOM and checksums.
 name: 📦 Release
 
 on:
@@ -8,9 +8,12 @@ on:
   # A dry run of the packaging whenever something it depends on changes.
   pull_request:
     paths:
+      - .dockerignore
       - .github/workflows/release.yml
       - CHANGELOG.md
       - LICENSE
+      - flake.lock
+      - flake.nix
       - packaging/**
       - pyproject.toml
       - scripts/package.sh
@@ -25,6 +28,19 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
+  # NixOS users build the flake at the tag, so a release needs a flake that builds.
+  nix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - run: nix build --no-link --print-build-logs .#checks.x86_64-linux.commands
+
   packages:
     # NVIDIA has no nvidia-vfx package for Linux on ARM, so this job needs an AMD64 runner.
     runs-on: ubuntu-latest
@@ -40,7 +56,7 @@ jobs:
           version: "0.14.0"
           # A cache from another run must not get into a release.
           enable-cache: false
-      - run: sudo apt-get update && sudo apt-get install --yes bats buildah
+      - run: sudo apt-get update && sudo apt-get install --yes bats buildah podman
 
       # A tag that does not match would publish, for example, 0.2.0 files as v0.3.0.
       - name: Check the version and write the release notes
@@ -79,7 +95,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: packages
+    needs: [packages, nix]
     if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 15

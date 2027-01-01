@@ -1,4 +1,4 @@
-# ABOUTME: Checks the source video before the conversion: colour, chroma type and what the output loses.
+# ABOUTME: Checks the source video: colour, chroma type, frame times and what the output loses.
 # ABOUTME: Reads the file without the GPU decoder, because with it FFmpeg reports only "cuda" as the format.
 from dataclasses import dataclass
 from pathlib import Path
@@ -6,6 +6,7 @@ from pathlib import Path
 import av
 from av.container import InputContainer
 from av.video.format import VideoFormat
+from av.video.frame import VideoFrame
 from av.video.stream import VideoStream
 
 from vsr_converter.color import LIMITED, MATRIX_BT709, MATRIX_BT2020_NCL, PRIMARIES_BT2020, ColorSpec, resolve_color
@@ -56,6 +57,12 @@ def probe_source(path: Path) -> Source:
                 warnings.append("the HDR10+ data is not kept, only the normal HDR10 picture")
         interlaced = video.codec_context.field_order in INTERLACED_FIELD_ORDERS
         return Source(video.width, video.height, spec, chroma, on_gpu, tuple(warnings), hdr=hdr, interlaced=interlaced)
+
+
+def display_time(frame: VideoFrame, container: InputContainer) -> int | None:
+    """Return the time at which to show the frame, or None if the file does not give one."""
+    # AVI stores no display times. FFmpeg guesses them, and the guess is wrong if B-frames change the order.
+    return frame.dts if container.format.name == "avi" else frame.pts
 
 
 def check_dolby_vision(configuration: bytes | None) -> None:

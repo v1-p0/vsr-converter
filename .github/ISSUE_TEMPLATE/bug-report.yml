@@ -30,6 +30,8 @@ body:
         - uv, from the repository
         - Wheel from a release
         - Arch package
+        - Nix
+        - Container
         - Source code
     validations:
       required: true

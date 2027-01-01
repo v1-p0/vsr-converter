@@ -3,7 +3,7 @@
 # Maintainer: v1-p0 <100716257+v1-p0@users.noreply.github.com>
 
 pkgname=vsr-converter-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Video converter with NVIDIA VSR, frame generation and TrueHDR'
 arch=(x86_64)

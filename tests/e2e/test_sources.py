@@ -1,10 +1,20 @@
 # ABOUTME: End-to-end tests for special source formats with the real command and the real GPU.
-# ABOUTME: They check the colour of RGB video in the output.
+# ABOUTME: They check the colour of RGB video and the frame times of AVI files in the output.
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
 
-from tests.conftest import MakeClip, Probe, hdr_options, key_frames, mean_yuv, run_command
+from tests.conftest import (
+    AVI_WITH_B_FRAMES,
+    MakeClip,
+    Probe,
+    frame_times,
+    hdr_options,
+    key_frames,
+    mean_yuv,
+    run_command,
+)
 
 pytestmark = pytest.mark.gpu
 
@@ -95,3 +105,17 @@ def test_hdr_source_cannot_become_h264(make_clip: MakeClip, tmp_path: Path) -> N
     result = run_command("convert", source, tmp_path / "out.mkv", "--codec", "h264")
     assert result.returncode == 1
     assert "--codec hevc or av1" in result.stderr
+
+
+@pytest.mark.parametrize("encoder", AVI_WITH_B_FRAMES)
+@pytest.mark.parametrize(("options", "rate"), [((), 24), (("--fps", "60"), 60)])
+def test_avi_with_b_frames_keeps_an_even_frame_rate(
+    options: tuple[str, ...], rate: int, encoder: tuple[str, ...], make_clip: MakeClip, tmp_path: Path, probe: Probe
+) -> None:
+    source, target = make_clip("clip.avi", *encoder), tmp_path / "out.mkv"
+    result = run_command("convert", source, target, *options)
+    assert (result.returncode, result.stderr) == (0, "")
+    times = frame_times(target)
+    assert len(times) == pytest.approx(int(probe(source)["streams"][0]["nb_read_frames"]) * rate / 24, abs=1)
+    # MKV rounds times to milliseconds.
+    assert [end - start for start, end in pairwise(times)] == pytest.approx([1 / rate] * (len(times) - 1), abs=0.0011)

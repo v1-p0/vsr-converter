@@ -1172,6 +1172,7 @@ UPSCALE_QUALITIES = ('bicubic', *LEVELS, *(f'highbitrate-{level}' for level in L
 **Functions:**
 
 - [**check_dolby_vision**](#vsr_converter.source.check_dolby_vision) – Reject Dolby Vision video whose picture has special colours, because it looks green and purple.
+- [**display_time**](#vsr_converter.source.display_time) – Return the time at which to show the frame, or None if the file does not give one.
 - [**probe_source**](#vsr_converter.source.probe_source) – 
 
 **Attributes:**
@@ -1270,6 +1271,14 @@ check_dolby_vision(configuration)
 ```
 
 Reject Dolby Vision video whose picture has special colours, because it looks green and purple.
+
+#### `vsr_converter.source.display_time`
+
+```python
+display_time(frame, container)
+```
+
+Return the time at which to show the frame, or None if the file does not give one.
 
 #### `vsr_converter.source.probe_source`
 

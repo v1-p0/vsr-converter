@@ -26,7 +26,7 @@ run_in() {
 }
 
 # Commands that run the installed tool. The last one loads the compiled
-# modules of the dependencies, which --version and --help do not need.
+# modules of the dependencies and the CUDA compiler, which --version and --help do not need.
 checks() {
     echo "
         vsr-converter --version
@@ -35,7 +35,7 @@ checks() {
         vsr-converter convert --codec wrong in.mkv out.mkv 2>/tmp/error || status=\$?
         echo \"status \$status\"
         grep -o \"invalid choice: 'wrong'\" /tmp/error
-        '$1' -c 'import av, cupy; from importlib.util import find_spec; print(find_spec(\"nvvfx\").name)'"
+        '$1' -c 'import av, cupy; from cuda.pathfinder import find_nvidia_header_directory as headers, load_nvidia_dynamic_lib as load; from importlib.util import find_spec; load(\"nvrtc\"); assert headers(\"cudart\"); print(find_spec(\"nvvfx\").name)'"
 }
 
 # The output of the commands of checks()

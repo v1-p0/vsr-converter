@@ -112,8 +112,50 @@ If that fits, the tool converts the video and shows a warning, because the conve
 Each [release](https://github.com/v1-p0/vsr-converter/releases) has a wheel. To install a wheel that you downloaded, add the package index of NVIDIA:
 
 ```sh
-uv tool install --index https://pypi.nvidia.com ./vsr_converter-0.1.0-py3-none-any.whl
+uv tool install --index https://pypi.nvidia.com ./vsr_converter-0.1.1-py3-none-any.whl
 ```
+
+## Install with Nix
+
+The flake has a package for x86-64. To try it on NixOS:
+
+```sh
+nix run github:v1-p0/vsr-converter -- convert input.mkv output.mkv
+```
+
+To install it on NixOS, add the flake as an input. Then add the overlay and the package:
+
+```nix
+nixpkgs.overlays = [ vsr-converter.overlays.default ];
+nixpkgs.config.allowUnfreePredicate = package: lib.getName package == "vsr-converter";
+environment.systemPackages = [ pkgs.vsr-converter ];
+```
+
+The package has an unfree license, because it contains `nvidia-vfx`. Each computer downloads `nvidia-vfx` from NVIDIA.
+Do not push the package to a public cache, because the license of NVIDIA does not permit it.
+
+The package finds the NVIDIA driver of NixOS. On a different distribution, the directory in `LD_LIBRARY_PATH` must have the libraries of the driver.
+There, the installation with `uv` is easier.
+
+## Use a container
+
+There is no finished image, because the license of NVIDIA does not permit a public copy of `nvidia-vfx`. Build the image on your computer:
+
+```sh
+git clone https://github.com/v1-p0/vsr-converter vsr-converter
+podman build --file vsr-converter/packaging/Containerfile --tag vsr-converter vsr-converter
+```
+
+The container needs the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+with a [CDI file](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html).
+This command converts a video in the current directory:
+
+```sh
+podman run --rm --device nvidia.com/gpu=all --userns=keep-id --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/work:z" vsr-converter convert input.mkv output.mkv
+```
+
+With Docker, use the same commands with `docker`, but without `--userns=keep-id`. Do not push the image to a public registry.
 
 ## Check a downloaded file
 
